@@ -150,57 +150,103 @@ body {
   font-weight: bold;
 }
 
+/* Card description overlay: hidden by default, shown when card is flipped */
+.timeline-card .card-desc {
+  /* Hide by default */
+  display: none;
+}
+
+/* Show overlay when card is flipped */
+.timeline-card.flipped .card-desc {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 32px 18px;
+  background: rgba(245, 247, 250, 0.97); /* semi-transparent background */
+  color: #222e3a;
+  font-size: 1.1rem;
+  border-radius: 16px;
+  z-index: 10;
+  text-align: left;
+  box-sizing: border-box;
+  overflow-y: auto;
+  outline: none;
+  /* Add a simple fade-in effect */
+  transition: opacity 0.2s;
+  opacity: 1;
+}
+
+/* Optionally fade out when not flipped */
+.timeline-card .card-desc {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+/* When flipped, fade in */
+.timeline-card.flipped .card-desc {
+  opacity: 1;
+}
+
+/* Make sure timeline-card is positioned relative for overlay */
+.timeline-card {
+  position: relative;
+}
+
 /* Hide description by default */
 .timeline-card p {
   display: none;
 }
 
-/* Show description on hover for desktop */
-.timeline-card:hover p {
-  display: block;
-  width: 100%;
-  margin-left: 0;
-  margin-right: 0;
-  text-align: left;
-  font-size: 1rem;
-  color: #3a4a5d;
-  margin: 12px 0 8px 0;
-}
-
-/* On small screens, show description ONLY as an overlay when card is tapped/clicked */
-@media (max-width: 800px) {
-  .timeline-card p {
-    display: none !important; /* Always hide by default on mobile */
-  }
-  .timeline-card:active p,
-  .timeline-card:focus-within p {
-    display: block !important;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    /* Add padding for readability */
-    padding: 32px 18px;
-    background: rgba(245, 247, 250, 0.97); /* nearly opaque background */
-    color: #222e3a;
-    font-size: 1.1rem;
-    border-radius: 16px;
-    z-index: 10;
-    text-align: left;
-    box-sizing: border-box;
-    overflow-y: auto;
-    outline: none;
-  }
-}
-
 /* Timeline instructions */
+/* Make instructions text darker for better readability */
 .timeline-instructions {
   text-align: center;
-  color: #6c7a89;
+  color: #222e3a; /* changed from #6c7a89 to a much darker color */
   font-size: 1rem;
   margin-top: 12px;
+}
+
+/* Make all "Learn More" buttons in the 3-column section dark with white text for accessibility */
+/* RISE Strategy button (first column, .btn-outline-primary) */
+.container .row .col-md-4:nth-child(1) .btn-outline-primary {
+  color: #fff; /* white text */
+  background-color: #0559d7; /* dark blue background */
+  border-color: #0559d7;
+}
+.container .row .col-md-4:nth-child(1) .btn-outline-primary:hover,
+.container .row .col-md-4:nth-child(1) .btn-outline-primary:focus {
+  background-color: #0447a6; /* even darker on hover/focus */
+  border-color: #0447a6;
+  color: #fff;
+}
+
+/* Commitment button (second column, .btn-outline-success) */
+.container .row .col-md-4:nth-child(2) .btn-outline-success {
+  color: #fff; /* white text */
+  background-color: #198754; /* dark green background */
+  border-color: #198754;
+}
+.container .row .col-md-4:nth-child(2) .btn-outline-success:hover,
+.container .row .col-md-4:nth-child(2) .btn-outline-success:focus {
+  background-color: #146c43; /* even darker on hover/focus */
+  border-color: #146c43;
+  color: #fff;
+}
+
+/* Water & Waste button (third column, .btn-outline-info) */
+.container .row .col-md-4:nth-child(3) .btn-outline-info {
+  color: #fff; /* white text for contrast */
+  background-color: #0a4a6e; /* dark blue background */
+  border-color: #0a4a6e;
+}
+.container .row .col-md-4:nth-child(3) .btn-outline-info:hover,
+.container .row .col-md-4:nth-child(3) .btn-outline-info:focus {
+  background-color: #083a54; /* even darker on hover/focus */
+  border-color: #083a54;
+  color: #fff;
 }
 
 /* Responsive: stack cards vertically on small screens */
